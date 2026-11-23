@@ -291,7 +291,7 @@ function Index() {
           <p>Designed and built with curiosity by Lakshmi Praneetha Donepudi. © {new Date().getFullYear()}</p>
           <div className="flex items-center gap-4">
             <a href={GITHUB} aria-label="GitHub"><Github className="h-4 w-4" /></a>
-            <a href={LINKEDIN} aria-label="LinkedIn"><Linkedin className="h-4 w-4" /></a>
+            <a href={LINKEDIN} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin className="h-4 w-4" /></a>
             <a href={`mailto:${EMAIL}`} aria-label="Email"><Mail className="h-4 w-4" /></a>
             <a href="#home" className="inline-flex items-center gap-1">Top <ArrowUp className="h-4 w-4" /></a>
           </div>
