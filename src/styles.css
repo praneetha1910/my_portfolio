@@ -67,24 +67,3 @@
 }
 @utility fade-up { animation: fadeUp 0.8s ease-out both; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-
-@utility glass {
-  background: color-mix(in oklab, var(--card) 65%, transparent);
-  backdrop-filter: blur(12px);
-  border: 1px solid color-mix(in oklab, var(--foreground) 8%, transparent);
-  box-shadow: var(--shadow-soft);
-}
-@utility bg-grid {
-  background-image: linear-gradient(color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
-}
-@utility text-gradient {
-  background: linear-gradient(120deg, var(--foreground), var(--accent));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-@utility float { animation: float 6s ease-in-out infinite; }
-@utility blob { animation: float 10s ease-in-out infinite; }
-@utility marquee { animation: marquee 30s linear infinite; }
-@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-@keyframes marquee { to { transform: translateX(-50%); } }
