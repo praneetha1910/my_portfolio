@@ -19,13 +19,6 @@ export const Route = createFileRoute("/")({
 });
 
 const EMAIL = "praneethadonepudi@gmail.com";
-const GMAIL_URL =
-  "https://mail.google.com/mail/?view=cm&fs=1&to=" +
-  encodeURIComponent(EMAIL) +
-  "&su=" +
-  encodeURIComponent("Hello Praneetha") +
-  "&body=" +
-  encodeURIComponent("Hi Praneetha,\n\nI came across your portfolio and would like to connect.\n\nBest regards,\n");
 const LINKEDIN = "https://www.linkedin.com/in/lakshmi-praneetha-donepudi-809132325/";
 const GITHUB = "https://github.com/praneetha1910";
 const RESUME_URL = "#"; // replace with resume PDF link
@@ -122,7 +115,7 @@ function Index() {
             <div className="flex gap-4">
               <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin className="h-5 w-5" /></a>
               <a href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub"><Github className="h-5 w-5" /></a>
-              <a href={GMAIL_URL} target="_blank" rel="noopener noreferrer" aria-label="Email"><Mail className="h-5 w-5" /></a>
+              <a href={`mailto:${EMAIL}`} aria-label="Email"><Mail className="h-5 w-5" /></a>
             </div>
           </div>
         </div>
@@ -286,7 +279,7 @@ function Index() {
           <h2 className="heading-xl text-7xl md:text-9xl">Connect</h2>
           <p className="mx-auto mt-6 max-w-xl text-muted-foreground">Have an opportunity, project idea, or research collaboration in mind? I'd love to connect and explore possibilities.</p>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <a href={GMAIL_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-primary-foreground"><Mail className="h-4 w-4" /> Email me</a>
+            <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-primary-foreground"><Mail className="h-4 w-4" /> Email me</a>
             <a href="tel:+918501942006" className="inline-flex items-center gap-2 rounded-full border border-foreground bg-card px-6 py-3"><Phone className="h-4 w-4" /> +91 85019 42006</a>
             <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-foreground bg-card px-6 py-3"><Linkedin className="h-4 w-4" /> LinkedIn</a>
             <a href={GITHUB} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-foreground bg-card px-6 py-3"><Github className="h-4 w-4" /> GitHub</a>
@@ -306,7 +299,7 @@ function Index() {
           <div className="flex items-center gap-4">
             <a href={GITHUB} aria-label="GitHub"><Github className="h-4 w-4" /></a>
             <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin className="h-4 w-4" /></a>
-            <a href={GMAIL_URL} target="_blank" rel="noopener noreferrer" aria-label="Email"><Mail className="h-4 w-4" /></a>
+            <a href={`mailto:${EMAIL}`} aria-label="Email"><Mail className="h-4 w-4" /></a>
             <a href="#home" className="inline-flex items-center gap-1">Top <ArrowUp className="h-4 w-4" /></a>
           </div>
         </div>
