@@ -11,6 +11,8 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "Aspiring AI/ML Engineer, Data Engineer and research enthusiast." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: "https://i.postimg.cc/hGLBRfcB/Whats-App-Image-2026-11-23-at-7-42-15-PM.jpg" },
+      { name: "twitter:image", content: "https://i.postimg.cc/hGLBRfcB/Whats-App-Image-2026-11-23-at-7-42-15-PM.jpg" },
     ],
   }),
   component: Index,
@@ -20,7 +22,7 @@ const EMAIL = "praneethadonepudi@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/lakshmi-praneetha-donepudi-809132325/";
 const GITHUB = "https://github.com/praneetha1910";
 const RESUME_URL = "#"; // replace with resume PDF link
-const PHOTO_URL = ""; // replace with photo URL
+const PHOTO_URL = "https://i.postimg.cc/hGLBRfcB/Whats-App-Image-2026-11-23-at-7-42-15-PM.jpg";
 
 const nav = ["Home","About","Education","Skills","Projects","Research","Certifications","Achievements","Profiles","Contact"];
 
