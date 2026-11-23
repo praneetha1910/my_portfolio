@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { ContactForm } from "@/components/ContactForm";
 import { Github, Linkedin, Mail, Phone, Menu, X, Trophy, Award, Medal, ArrowUpRight, Code2, FlaskConical, User, ArrowUp } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -284,6 +285,7 @@ function Index() {
             <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-foreground bg-card px-6 py-3"><Linkedin className="h-4 w-4" /> LinkedIn</a>
             <a href={GITHUB} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-foreground bg-card px-6 py-3"><Github className="h-4 w-4" /> GitHub</a>
           </div>
+          <ContactForm />
           <p className="mt-6 text-sm text-muted-foreground">
             LinkedIn:{" "}
             <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-4 transition-colors hover:text-accent">
