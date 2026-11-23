@@ -283,6 +283,12 @@ function Index() {
             <a href={LINKEDIN} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-foreground bg-card px-6 py-3"><Linkedin className="h-4 w-4" /> LinkedIn</a>
             <a href={GITHUB} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-foreground bg-card px-6 py-3"><Github className="h-4 w-4" /> GitHub</a>
           </div>
+          <p className="mt-6 text-sm text-muted-foreground">
+            LinkedIn:{" "}
+            <a href={LINKEDIN} target="_blank" rel="noreferrer" className="font-medium underline underline-offset-4 transition-colors hover:text-accent">
+              linkedin.com/in/lakshmi-praneetha-donepudi-809132325
+            </a>
+          </p>
         </div>
       </section>
 
