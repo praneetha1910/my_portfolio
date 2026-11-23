@@ -51,9 +51,10 @@ const certs = [
 ];
 
 const profiles = [
-  { name: "LeetCode", desc: "Solving Data Structures and Algorithms problems.", url: "" },
-  { name: "HackerRank", desc: "Python, C programming and SQL.", url: "" },
-  { name: "CodeChef", desc: "Username: band_river_37", url: "https://www.codechef.com/users/band_river_37" },
+  { name: "LeetCode", desc: "Solving Data Structures and Algorithms problems.", url: "", icon: Code2 },
+  { name: "HackerRank", desc: "Python, C programming and SQL.", url: "", icon: Code2 },
+  { name: "CodeChef", desc: "Username: band_river_37", url: "https://www.codechef.com/users/band_river_37", icon: Code2 },
+  { name: "LinkedIn", desc: "Professional profile, experience and connections.", url: LINKEDIN, icon: Linkedin },
 ];
 
 function SectionTitle({ children, kicker }: { children: string; kicker?: string }) {
@@ -112,7 +113,7 @@ function Index() {
               <a href={RESUME_URL} className="rounded-full border border-foreground px-5 py-2.5 text-sm">Download resume</a>
             </div>
             <div className="flex gap-4">
-              <a href={LINKEDIN} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin className="h-5 w-5" /></a>
+              <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin className="h-5 w-5" /></a>
               <a href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub"><Github className="h-5 w-5" /></a>
               <a href={`mailto:${EMAIL}`} aria-label="Email"><Mail className="h-5 w-5" /></a>
             </div>
@@ -256,14 +257,14 @@ function Index() {
       {/* PROFILES */}
       <section id="profiles" className="mx-auto max-w-6xl px-6 py-24">
         <SectionTitle>Coding Profiles</SectionTitle>
-        <div className="grid gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-3">
+        <div className="grid gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-2 lg:grid-cols-4">
           {profiles.map((p) => (
             <div key={p.name} className="flex flex-col gap-3 bg-card p-8">
-              <Code2 className="h-6 w-6 text-accent" />
+              <p.icon className="h-6 w-6 text-accent" />
               <p className="text-xl font-semibold">{p.name}</p>
               <p className="text-sm text-muted-foreground">{p.desc}</p>
               {p.url
-                ? <a href={p.url} target="_blank" rel="noreferrer" className="mt-auto inline-flex items-center gap-1 text-sm font-semibold">View profile <ArrowUpRight className="h-4 w-4" /></a>
+                ? <a href={p.url} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center gap-1 text-sm font-semibold">View profile <ArrowUpRight className="h-4 w-4" /></a>
                 : <span className="mt-auto text-sm text-muted-foreground">Profile link coming soon</span>}
             </div>
           ))}
@@ -280,12 +281,12 @@ function Index() {
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-primary-foreground"><Mail className="h-4 w-4" /> Email me</a>
             <a href="tel:+918501942006" className="inline-flex items-center gap-2 rounded-full border border-foreground bg-card px-6 py-3"><Phone className="h-4 w-4" /> +91 85019 42006</a>
-            <a href={LINKEDIN} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-foreground bg-card px-6 py-3"><Linkedin className="h-4 w-4" /> LinkedIn</a>
+            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-foreground bg-card px-6 py-3"><Linkedin className="h-4 w-4" /> LinkedIn</a>
             <a href={GITHUB} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-foreground bg-card px-6 py-3"><Github className="h-4 w-4" /> GitHub</a>
           </div>
           <p className="mt-6 text-sm text-muted-foreground">
             LinkedIn:{" "}
-            <a href={LINKEDIN} target="_blank" rel="noreferrer" className="font-medium underline underline-offset-4 transition-colors hover:text-accent">
+            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-4 transition-colors hover:text-accent">
               linkedin.com/in/lakshmi-praneetha-donepudi-809132325
             </a>
           </p>
@@ -297,7 +298,7 @@ function Index() {
           <p>Designed and built with curiosity by Lakshmi Praneetha Donepudi. © {new Date().getFullYear()}</p>
           <div className="flex items-center gap-4">
             <a href={GITHUB} aria-label="GitHub"><Github className="h-4 w-4" /></a>
-            <a href={LINKEDIN} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin className="h-4 w-4" /></a>
+            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin className="h-4 w-4" /></a>
             <a href={`mailto:${EMAIL}`} aria-label="Email"><Mail className="h-4 w-4" /></a>
             <a href="#home" className="inline-flex items-center gap-1">Top <ArrowUp className="h-4 w-4" /></a>
           </div>
