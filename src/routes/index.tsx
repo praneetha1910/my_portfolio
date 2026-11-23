@@ -87,33 +87,59 @@ function Index() {
 
       {/* HERO */}
       <section id="home" className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-grid" />
         <div className="absolute inset-0 bg-hero" />
-        <div className="relative mx-auto grid max-w-7xl gap-10 px-6 pb-20 pt-12 lg:grid-cols-12 lg:pt-16">
-          <h1 className="fade-up text-center font-serif text-7xl italic md:text-9xl lg:col-span-12">Hey, there</h1>
-          <div className="flex flex-col justify-end gap-8 lg:col-span-4">
-            <span className="inline-flex w-fit items-center gap-2 rounded-full bg-card px-4 py-2 text-sm shadow-soft">
-              <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-accent" /> Open to internships & research
+        <div className="blob absolute -left-24 top-20 h-72 w-72 rounded-full bg-peach/60 blur-3xl" />
+        <div className="blob absolute -right-20 bottom-10 h-80 w-80 rounded-full bg-accent/20 blur-3xl [animation-delay:-4s]" />
+        <div className="relative mx-auto grid max-w-7xl gap-10 px-6 pb-16 pt-10 lg:grid-cols-12 lg:pt-14">
+          <div className="fade-up flex justify-center lg:col-span-12">
+            <span className="glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm">
+              <span className="relative flex h-2.5 w-2.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" /><span className="relative h-2.5 w-2.5 rounded-full bg-accent" /></span>
+              Open to internships &amp; research collaborations
             </span>
-            <p className="heading-xl text-6xl md:text-7xl">I am<br />Praneetha</p>
-            <p className="text-sm text-muted-foreground">Lakshmi Praneetha Donepudi</p>
           </div>
-          <div className="lg:col-span-4">
-            <div className="mx-auto flex aspect-[3/4] max-w-sm items-center justify-center overflow-hidden rounded-[2rem] bg-secondary shadow-soft">
-              {PHOTO_URL ? <img src={PHOTO_URL} alt="Lakshmi Praneetha Donepudi" className="h-full w-full object-cover" /> : <User className="h-24 w-24 text-muted-foreground" strokeWidth={1} />}
+          <h1 className="fade-up text-center font-serif text-7xl italic md:text-9xl lg:col-span-12 [animation-delay:100ms]">Hey, <span className="text-gradient">there</span></h1>
+          <div className="fade-up flex flex-col justify-end gap-6 lg:col-span-4 [animation-delay:200ms]">
+            <p className="heading-xl text-6xl md:text-7xl">I am<br />Praneetha</p>
+            <p className="text-sm text-muted-foreground">Lakshmi Praneetha Donepudi · CSE '28</p>
+            <div className="grid grid-cols-3 gap-2">
+              {[["9.05","CGPA"],["2","Projects"],["6","Certs"]].map(([n,l]) => (
+                <div key={l} className="glass rounded-2xl p-3 text-center">
+                  <p className="heading-xl text-3xl">{n}</p>
+                  <p className="text-[11px] uppercase tracking-widest text-muted-foreground">{l}</p>
+                </div>
+              ))}
             </div>
           </div>
-          <div className="flex flex-col justify-end gap-6 lg:col-span-4">
+          <div className="fade-up relative lg:col-span-4 [animation-delay:300ms]">
+            <div className="absolute inset-4 -z-0 rounded-[2.5rem] border border-foreground/10 rotate-3" />
+            <div className="relative mx-auto flex aspect-[3/4] max-w-sm items-center justify-center overflow-hidden rounded-[2rem] bg-secondary shadow-soft">
+              {PHOTO_URL ? <img src={PHOTO_URL} alt="Lakshmi Praneetha Donepudi" className="h-full w-full object-cover" /> : <User className="h-24 w-24 text-muted-foreground" strokeWidth={1} />}
+            </div>
+            <span className="float glass absolute left-0 top-10 rounded-full px-4 py-2 text-xs font-semibold">🤖 AI &amp; ML</span>
+            <span className="float glass absolute right-0 top-1/2 rounded-full px-4 py-2 text-xs font-semibold [animation-delay:-2s]">📊 Data Engineering</span>
+            <span className="float glass absolute bottom-8 left-4 rounded-full px-4 py-2 text-xs font-semibold [animation-delay:-4s]">🛰️ SIH 2026</span>
+          </div>
+          <div className="fade-up flex flex-col justify-end gap-6 lg:col-span-4 [animation-delay:400ms]">
             <p className="text-sm leading-relaxed">Passionate about building intelligent solutions, exploring data-driven technologies, and turning ideas into meaningful technical applications.</p>
             <p className="heading-xl text-4xl md:text-5xl">AI / ML &amp; Data<br />Engineer<br />in the making</p>
             <div className="flex flex-wrap gap-3">
-              <a href="#projects" className="rounded-full bg-primary px-5 py-2.5 text-sm text-primary-foreground">Explore my work</a>
-              <a href={RESUME_URL} className="rounded-full border border-foreground px-5 py-2.5 text-sm">Download resume</a>
+              <a href="#projects" className="group inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm text-primary-foreground transition-transform hover:scale-105">Explore my work <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" /></a>
+              <a href={RESUME_URL} className="glass rounded-full px-5 py-2.5 text-sm transition-transform hover:scale-105">Download resume</a>
             </div>
-            <div className="flex gap-4">
-              <a href={LINKEDIN} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin className="h-5 w-5" /></a>
-              <a href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub"><Github className="h-5 w-5" /></a>
-              <a href={`mailto:${EMAIL}`} aria-label="Email"><Mail className="h-5 w-5" /></a>
+            <div className="flex gap-2">
+              {[[LINKEDIN, Linkedin, "LinkedIn"],[GITHUB, Github, "GitHub"],[`mailto:${EMAIL}`, Mail, "Email"]].map(([h, I, l]) => {
+                const Icon = I as typeof Mail;
+                return <a key={l as string} href={h as string} target="_blank" rel="noreferrer" aria-label={l as string} className="glass flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-primary hover:text-primary-foreground"><Icon className="h-4 w-4" /></a>;
+              })}
             </div>
+          </div>
+        </div>
+        <div className="relative overflow-hidden border-y bg-primary py-4 text-primary-foreground">
+          <div className="marquee flex w-max gap-10 whitespace-nowrap">
+            {[...Array(2)].flatMap((_, k) => ["Python","Machine Learning","FastAPI","React","SQL","Data Engineering","Pandas","Research","Power BI"].map((t) => (
+              <span key={t + k} className="heading-xl flex items-center gap-10 text-2xl">{t}<span className="text-peach">✦</span></span>
+            )))}
           </div>
         </div>
       </section>
