@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ContactForm } from "@/components/ContactForm";
-import { Github, Linkedin, Mail, Phone, Menu, X, Trophy, Award, Medal, ArrowUpRight, Code2, FlaskConical, User, ArrowUp } from "lucide-react";
+import { Github, Linkedin, Mail, Menu, X, Trophy, Award, Medal, ArrowUpRight, Code2, FlaskConical, User, ArrowUp } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -279,19 +278,9 @@ function Index() {
           <p className="font-serif text-4xl italic">Let's</p>
           <h2 className="heading-xl text-7xl md:text-9xl">Connect</h2>
           <p className="mx-auto mt-6 max-w-xl text-muted-foreground">Have an opportunity, project idea, or research collaboration in mind? I'd love to connect and explore possibilities.</p>
-          <div className="mt-10 flex flex-wrap justify-center gap-3">
+          <div className="mt-10 flex justify-center">
             <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-primary-foreground"><Mail className="h-4 w-4" /> Email me</a>
-            <a href="tel:+918501942006" className="inline-flex items-center gap-2 rounded-full border border-foreground bg-card px-6 py-3"><Phone className="h-4 w-4" /> +91 85019 42006</a>
-            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-foreground bg-card px-6 py-3"><Linkedin className="h-4 w-4" /> LinkedIn</a>
-            <a href={GITHUB} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-foreground bg-card px-6 py-3"><Github className="h-4 w-4" /> GitHub</a>
           </div>
-          <ContactForm />
-          <p className="mt-6 text-sm text-muted-foreground">
-            LinkedIn:{" "}
-            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-4 transition-colors hover:text-accent">
-              linkedin.com/in/lakshmi-praneetha-donepudi-809132325
-            </a>
-          </p>
         </div>
       </section>
 
