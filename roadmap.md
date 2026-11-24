@@ -7,6 +7,8 @@
 - [x] Hero photo uses the GitHub-hosted profilepic.jpg (verified loading, 821x1006)
 - [x] Contact form removed completely — no form, no input fields left in the page
 - [x] Small "Let's Connect" button in Contact opens mailto:praneethadonepudi@gmail.com
+- [x] LinkedIn removed from Coding Profiles — only LeetCode, HackerRank, CodeChef remain
+- [x] Phone, GitHub and LinkedIn links added above the Let's Connect button (tel:, new-tab GitHub, new-tab LinkedIn)
 
 ## Waiting on user
 - Resume PDF file (Resume buttons currently point nowhere)

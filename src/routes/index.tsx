@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Github, Linkedin, Mail, Menu, X, Trophy, Award, Medal, ArrowUpRight, Code2, FlaskConical, User, ArrowUp } from "lucide-react";
+import { Github, Linkedin, Mail, Menu, X, Trophy, Award, Medal, ArrowUpRight, Code2, FlaskConical, User, ArrowUp, Phone } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -54,7 +54,6 @@ const profiles = [
   { name: "LeetCode", desc: "Solving Data Structures and Algorithms problems.", url: "", icon: Code2 },
   { name: "HackerRank", desc: "Python, C programming and SQL.", url: "", icon: Code2 },
   { name: "CodeChef", desc: "Username: band_river_37", url: "https://www.codechef.com/users/band_river_37", icon: Code2 },
-  { name: "LinkedIn", desc: "Professional profile, experience and connections.", url: LINKEDIN, icon: Linkedin },
 ];
 
 function SectionTitle({ children, kicker }: { children: string; kicker?: string }) {
@@ -257,7 +256,7 @@ function Index() {
       {/* PROFILES */}
       <section id="profiles" className="mx-auto max-w-6xl px-6 py-24">
         <SectionTitle>Coding Profiles</SectionTitle>
-        <div className="grid gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-3">
           {profiles.map((p) => (
             <div key={p.name} className="flex flex-col gap-3 bg-card p-8">
               <p.icon className="h-6 w-6 text-accent" />
@@ -278,7 +277,12 @@ function Index() {
           <p className="font-serif text-4xl italic">Let's</p>
           <h2 className="heading-xl text-7xl md:text-9xl">Connect</h2>
           <p className="mx-auto mt-6 max-w-xl text-muted-foreground">Have an opportunity, project idea, or research collaboration in mind? I'd love to connect and explore possibilities.</p>
-          <div className="mt-10 flex justify-center">
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <a href="tel:+918501942006" aria-label="Call +91 85019 42006" className="inline-flex items-center gap-2 rounded-full border border-foreground/20 bg-card/60 px-4 py-2 text-sm transition-colors hover:border-foreground"><Phone className="h-4 w-4" /> +91 85019 42006</a>
+            <a href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="inline-flex items-center gap-2 rounded-full border border-foreground/20 bg-card/60 px-4 py-2 text-sm transition-colors hover:border-foreground"><Github className="h-4 w-4" /> GitHub</a>
+            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="inline-flex items-center gap-2 rounded-full border border-foreground/20 bg-card/60 px-4 py-2 text-sm transition-colors hover:border-foreground"><Linkedin className="h-4 w-4" /> LinkedIn</a>
+          </div>
+          <div className="mt-6 flex justify-center">
             <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 rounded-full border border-foreground/30 px-5 py-2.5 text-sm transition-colors hover:border-foreground"><Mail className="h-4 w-4" /> Let's Connect</a>
           </div>
         </div>
