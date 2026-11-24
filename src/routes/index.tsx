@@ -11,8 +11,8 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "Aspiring AI/ML Engineer, Data Engineer and research enthusiast." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: "https://i.postimg.cc/hGLBRfcB/Whats-App-Image-2026-11-23-at-7-42-15-PM.jpg" },
-      { name: "twitter:image", content: "https://i.postimg.cc/hGLBRfcB/Whats-App-Image-2026-11-23-at-7-42-15-PM.jpg" },
+      { property: "og:image", content: PHOTO_URL },
+      { name: "twitter:image", content: PHOTO_URL },
     ],
   }),
   component: Index,
@@ -22,7 +22,7 @@ const EMAIL = "praneethadonepudi@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/lakshmi-praneetha-donepudi-809132325/";
 const GITHUB = "https://github.com/praneetha1910";
 const RESUME_URL = "#"; // replace with resume PDF link
-const PHOTO_URL = "https://i.postimg.cc/hGLBRfcB/Whats-App-Image-2026-11-23-at-7-42-15-PM.jpg";
+const PHOTO_URL = "https://raw.githubusercontent.com/praneetha1910/my_portfolio/905b0c3392496d50c01331dd7f65d8bc7352a56e/profilepic.jpg";
 
 const nav = ["Home","About","Education","Skills","Projects","Research","Certifications","Achievements","Profiles","Contact"];
 
@@ -279,7 +279,7 @@ function Index() {
           <h2 className="heading-xl text-7xl md:text-9xl">Connect</h2>
           <p className="mx-auto mt-6 max-w-xl text-muted-foreground">Have an opportunity, project idea, or research collaboration in mind? I'd love to connect and explore possibilities.</p>
           <div className="mt-10 flex justify-center">
-            <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-primary-foreground"><Mail className="h-4 w-4" /> Email me</a>
+            <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 rounded-full border border-foreground/30 px-5 py-2.5 text-sm transition-colors hover:border-foreground"><Mail className="h-4 w-4" /> Let's Connect</a>
           </div>
         </div>
       </section>
