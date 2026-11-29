@@ -1,26 +1,55 @@
-# my portfolio
 
-take this image as example
+# Praneetha — Personal Portfolio
 
-This project was built with [Lovable](https://lovable.dev).
+Welcome to my personal portfolio! This website showcases my background, technical skills, projects, certifications, achievements, and interests in AI/ML and Data Engineering.
 
-**Live app**: https://pranyportfolio.lovable.app
+## About
 
-## Build with Lovable
+I'm Lakshmi Praneetha Donepudi, a Computer Science Engineering student interested in Artificial Intelligence, Machine Learning, Data Engineering, and research-oriented problem solving.
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/760e6a94-7709-466f-9294-4560c8fa5322).
+## Portfolio Sections
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+- About Me
+- Education
+- Technical Skills
+- Projects
+- Research Interests
+- Certifications
+- Achievements
+- Coding Profiles
+- Contact
 
-## Development
+## Tech Stack
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+- React
+- TypeScript
+- TanStack Start
+- Tailwind CSS
+- Vite
+- HTML and CSS
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+## Run Locally
+
+Make sure you have Node.js and npm installed.
+
+```bash
+git clone https://github.com/praneetha1910/my_portfolio.git
+cd my_portfolio
+npm install
 npm run dev
 ```
+
+## Build
+
+```bash
+npm run build
+```
+
+## Connect With Me
+
+- GitHub: https://github.com/praneetha1910
+- LinkedIn: https://www.linkedin.com/in/lakshmi-praneetha-donepudi-809132325/
+
+---
+
+Built with care by Lakshmi Praneetha Donepudi.

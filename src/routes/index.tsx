@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Github, Linkedin, Mail, Menu, X, Trophy, Award, Medal, ArrowUpRight, Code2, FlaskConical, User, ArrowUp, Phone } from "lucide-react";
+import { SiLeetcode, SiHackerrank, SiCodechef } from "react-icons/si";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -21,8 +22,8 @@ export const Route = createFileRoute("/")({
 const EMAIL = "praneethadonepudi@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/lakshmi-praneetha-donepudi-809132325/";
 const GITHUB = "https://github.com/praneetha1910";
-const RESUME_URL = "#"; // replace with resume PDF link
-const PHOTO_URL = "https://raw.githubusercontent.com/praneetha1910/my_portfolio/905b0c3392496d50c01331dd7f65d8bc7352a56e/profilepic.jpg";
+const RESUME_URL = "/Praneetha_Resume.pdf";
+const PHOTO_URL = "/profile.jpeg";
 
 const nav = ["Home","About","Education","Skills","Projects","Research","Certifications","Achievements","Profiles","Contact"];
 
@@ -42,18 +43,18 @@ const projects = [
 ];
 
 const certs = [
-  { name: "The Joy of Computing using Python", org: "NPTEL", badge: "Elite + Gold · 92%", url: "" },
-  { name: "Introduction to Industry 4.0 and Industrial IoT", org: "NPTEL", badge: "Elite + Silver · 76%", url: "" },
-  { name: "C Essentials 1", org: "Cisco", badge: "", url: "" },
-  { name: "Relational Model (SQL) to MongoDB's Document Model", org: "MongoDB", badge: "", url: "" },
-  { name: "Getting Started with Artificial Intelligence", org: "Cisco", badge: "", url: "" },
-  { name: "IT Specialist – HTML and CSS", org: "Certiport", badge: "", url: "" },
+  { name: "The Joy of Computing using Python", org: "NPTEL", badge: "Elite + Gold · 92%", url: "https://archive.nptel.ac.in/content/noc/NOC25/SEM2/Ecertificates/106/noc25-cs103/Course/NPTEL25CS103S105930061610295994.pdf" },
+  { name: "Introduction to Industry 4.0 & Industrial IoT", org: "NPTEL", badge: "Elite + Silver · 76%", url: "https://beta.nptel.ac.in/verify/NOC-T0Y1-WR6Z-QR5XF" },
+  { name: "C Essentials 1", org: "Cisco", badge: "", url: "https://www.credly.com/badges/b88c4e53-56f2-4ecf-9367-5949810c882c/public_url" },
+  { name: "Relational Model (SQL) to MongoDB Document Model", org: "MongoDB", badge: "", url: "https://www.credly.com/badges/a661038c-567b-4b5b-b1c0-064e1de39a85/public_url" },
+  { name: "Getting Started with AI", org: "Cisco", badge: "", url: "https://www.credly.com/badges/38d16e66-fbf3-4a20-845c-a9d025ee646a/public_url" },
+  { name: "IT Specialist – HTML & CSS", org: "Certiport", badge: "", url: "https://www.credly.com/badges/d1d33570-78cb-418a-988b-c92cacc15889/public_url" },
 ];
 
 const profiles = [
-  { name: "LeetCode", desc: "Solving Data Structures and Algorithms problems.", url: "", icon: Code2 },
-  { name: "HackerRank", desc: "Python, C programming and SQL.", url: "", icon: Code2 },
-  { name: "CodeChef", desc: "Username: band_river_37", url: "https://www.codechef.com/users/band_river_37", icon: Code2 },
+  { name: "LeetCode", desc: "Solving Data Structures and Algorithms problems.", url: "https://leetcode.com/u/praneetha1910/", icon: SiLeetcode, iconClassName: "text-[#ffa116]" },
+  { name: "HackerRank", desc: "Python, C programming and SQL.", url: "https://www.hackerrank.com/profile/24p31a0522", icon: SiHackerrank, iconClassName: "text-[#2ec866]" },
+  { name: "CodeChef", desc: "Username: band_river_37", url: "https://www.codechef.com/users/band_river_37", icon: SiCodechef, iconClassName: "text-[#ad9d5d]" },
 ];
 
 function SectionTitle({ children, kicker }: { children: string; kicker?: string }) {
@@ -76,7 +77,7 @@ function Index() {
             {nav.map((n) => <a key={n} href={`#${n.toLowerCase()}`} className="transition-colors hover:text-accent">{n}</a>)}
           </nav>
           <div className="flex items-center gap-3">
-            <a href={RESUME_URL} className="rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-transform hover:scale-105">Resume</a>
+            <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-transform hover:scale-105">View Resume</a>
             <button className="xl:hidden" onClick={() => setOpen(!open)} aria-label="Menu">{open ? <X /> : <Menu />}</button>
           </div>
         </div>
@@ -109,7 +110,7 @@ function Index() {
             <p className="heading-xl text-4xl md:text-5xl">AI / ML &amp; Data<br />Engineer<br />in the making</p>
             <div className="flex flex-wrap gap-3">
               <a href="#projects" className="rounded-full bg-primary px-5 py-2.5 text-sm text-primary-foreground">Explore my work</a>
-              <a href={RESUME_URL} className="rounded-full border border-foreground px-5 py-2.5 text-sm">Download resume</a>
+              <a href={RESUME_URL} download="Lakshmi_Praneetha_Donepudi_Resume.pdf" className="rounded-full border border-foreground px-5 py-2.5 text-sm">Download Resume</a>
             </div>
             <div className="flex gap-4">
               <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin className="h-5 w-5" /></a>
@@ -217,11 +218,22 @@ function Index() {
                 <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{c.org}</p>
                 <p className="mt-3 text-lg font-semibold leading-snug">{c.name}</p>
                 {c.badge && <span className="mt-4 inline-block rounded-full bg-peach px-3 py-1 text-xs font-semibold">{c.badge}</span>}
+                <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-accent">
+                  View Certificate <ArrowUpRight className="h-4 w-4" />
+                </span>
               </>
             );
-            return c.url
-              ? <a key={c.name} href={c.url} target="_blank" rel="noreferrer" className="rounded-2xl border bg-card p-6 transition-shadow hover:shadow-soft">{body}</a>
-              : <div key={c.name} className="rounded-2xl border bg-card p-6">{body}</div>;
+            return (
+              <a
+                key={c.name}
+                href={c.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-52 flex-col rounded-2xl border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-soft"
+              >
+                {body}
+              </a>
+            );
           })}
         </div>
       </section>
@@ -256,16 +268,24 @@ function Index() {
       {/* PROFILES */}
       <section id="profiles" className="mx-auto max-w-6xl px-6 py-24">
         <SectionTitle>Coding Profiles</SectionTitle>
-        <div className="grid gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {profiles.map((p) => (
-            <div key={p.name} className="flex flex-col gap-3 bg-card p-8">
-              <p.icon className="h-6 w-6 text-accent" />
+            <a
+              key={p.name}
+              href={p.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-56 flex-col gap-3 rounded-2xl border bg-card p-8 transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-soft"
+            >
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-peach" aria-hidden="true">
+                <p.icon className={`h-7 w-7 ${p.iconClassName}`} />
+              </span>
               <p className="text-xl font-semibold">{p.name}</p>
               <p className="text-sm text-muted-foreground">{p.desc}</p>
-              {p.url
-                ? <a href={p.url} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center gap-1 text-sm font-semibold">View profile <ArrowUpRight className="h-4 w-4" /></a>
-                : <span className="mt-auto text-sm text-muted-foreground">Profile link coming soon</span>}
-            </div>
+              <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-accent">
+                Visit Profile <ArrowUpRight className="h-4 w-4" />
+              </span>
+            </a>
           ))}
         </div>
       </section>
