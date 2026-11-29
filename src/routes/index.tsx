@@ -1,7 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Github, Linkedin, Mail, Menu, X, Trophy, Award, Medal, ArrowUpRight, Code2, FlaskConical, User, ArrowUp, Phone } from "lucide-react";
+import { Github, Linkedin, Mail, Menu, X, Trophy, Award, Medal, ArrowUpRight, Code2, FlaskConical, User, ArrowUp, Phone, Send } from "lucide-react";
 import { SiLeetcode, SiHackerrank, SiCodechef } from "react-icons/si";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -293,17 +296,58 @@ function Index() {
       {/* CONTACT */}
       <section id="contact" className="relative overflow-hidden py-28">
         <div className="absolute inset-0 bg-hero" />
-        <div className="relative mx-auto max-w-3xl px-6 text-center">
-          <p className="font-serif text-4xl italic">Let's</p>
-          <h2 className="heading-xl text-7xl md:text-9xl">Connect</h2>
-          <p className="mx-auto mt-6 max-w-xl text-muted-foreground">Have an opportunity, project idea, or research collaboration in mind? I'd love to connect and explore possibilities.</p>
+        <div className="relative mx-auto max-w-5xl px-6">
+          <div className="mb-12 text-center">
+            <h2 className="font-serif text-5xl italic leading-tight md:text-7xl">Let's Start a Conversation</h2>
+            <p className="mx-auto mt-6 max-w-2xl text-muted-foreground">Have an opportunity, an idea, or just want to connect? I'd love to hear from you.</p>
+          </div>
+          <form
+            className="rounded-[2rem] border bg-card/90 p-6 shadow-soft backdrop-blur-sm md:p-10"
+            onSubmit={(event) => {
+              event.preventDefault();
+              const formData = new FormData(event.currentTarget);
+              const subject = String(formData.get("subject"));
+              const body = [
+                `Name: ${String(formData.get("name"))}`,
+                `Email: ${String(formData.get("email"))}`,
+                "",
+                String(formData.get("message")),
+              ].join("\n");
+              window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            }}
+          >
+            <div className="grid gap-6 sm:grid-cols-2">
+              <div className="space-y-2">
+                <Label htmlFor="contact-name">Name</Label>
+                <Input id="contact-name" name="name" autoComplete="name" placeholder="Your name" required className="h-12 rounded-xl border-border bg-background/70 px-4 transition-colors focus-visible:border-accent" />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="contact-email">Email Address</Label>
+                <Input id="contact-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required className="h-12 rounded-xl border-border bg-background/70 px-4 transition-colors focus-visible:border-accent" />
+              </div>
+              <div className="space-y-2 sm:col-span-2">
+                <Label htmlFor="contact-subject">Subject</Label>
+                <Input id="contact-subject" name="subject" placeholder="What would you like to discuss?" required className="h-12 rounded-xl border-border bg-background/70 px-4 transition-colors focus-visible:border-accent" />
+              </div>
+              <div className="space-y-2 sm:col-span-2">
+                <Label htmlFor="contact-message">Message</Label>
+                <Textarea id="contact-message" name="message" placeholder="Write your message here..." required className="min-h-36 resize-y rounded-xl border-border bg-background/70 px-4 py-3 transition-colors focus-visible:border-accent" />
+              </div>
+            </div>
+            <div className="mt-6 flex flex-col items-start justify-between gap-4 border-t pt-6 sm:flex-row sm:items-center">
+              <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
+                Actual email integration is still pending. Send Message opens a prefilled draft in your email app; it won't be sent until you send it there.
+              </p>
+              <button type="submit" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                Send Message <Send className="h-4 w-4" />
+              </button>
+            </div>
+          </form>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <a href="tel:+918501942006" aria-label="Call +91 85019 42006" className="inline-flex items-center gap-2 rounded-full border border-foreground/20 bg-card/60 px-4 py-2 text-sm transition-colors hover:border-foreground"><Phone className="h-4 w-4" /> +91 85019 42006</a>
+            <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 rounded-full border border-foreground/20 bg-card/60 px-4 py-2 text-sm transition-colors hover:border-foreground"><Mail className="h-4 w-4" /> Email</a>
             <a href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="inline-flex items-center gap-2 rounded-full border border-foreground/20 bg-card/60 px-4 py-2 text-sm transition-colors hover:border-foreground"><Github className="h-4 w-4" /> GitHub</a>
             <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="inline-flex items-center gap-2 rounded-full border border-foreground/20 bg-card/60 px-4 py-2 text-sm transition-colors hover:border-foreground"><Linkedin className="h-4 w-4" /> LinkedIn</a>
-          </div>
-          <div className="mt-6 flex justify-center">
-            <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 rounded-full border border-foreground/30 px-5 py-2.5 text-sm transition-colors hover:border-foreground"><Mail className="h-4 w-4" /> Let's Connect</a>
           </div>
         </div>
       </section>
