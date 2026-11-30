@@ -83,10 +83,10 @@ function Index() {
 
     try {
       await emailjs.sendForm(
-        import.meta.env["VITE_EMAILJS_SERVICE_ID"],
-        import.meta.env["VITE_EMAILJS_TEMPLATE_ID"],
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
         form,
-        { publicKey: import.meta.env["VITE_EMAILJS_PUBLIC_KEY"] },
+        { publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY },
       );
       form.reset();
       setSubmissionStatus("success");
