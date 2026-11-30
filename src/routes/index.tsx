@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
+import emailjs from "@emailjs/browser";
 import { Github, Linkedin, Mail, Menu, X, Trophy, Award, Medal, ArrowUpRight, Code2, FlaskConical, User, ArrowUp, Phone, Send } from "lucide-react";
 import { SiLeetcode, SiHackerrank, SiCodechef } from "react-icons/si";
 import { Input } from "@/components/ui/input";
@@ -71,6 +72,32 @@ function SectionTitle({ children, kicker }: { children: string; kicker?: string 
 
 function Index() {
   const [open, setOpen] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [submissionStatus, setSubmissionStatus] = useState<"idle" | "success" | "error">("idle");
+
+  async function handleContactSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    setIsSending(true);
+    setSubmissionStatus("idle");
+
+    try {
+      await emailjs.sendForm(
+        import.meta.env["VITE_EMAILJS_SERVICE_ID"],
+        import.meta.env["VITE_EMAILJS_TEMPLATE_ID"],
+        form,
+        { publicKey: import.meta.env["VITE_EMAILJS_PUBLIC_KEY"] },
+      );
+      form.reset();
+      setSubmissionStatus("success");
+    } catch (error) {
+      console.error("EmailJS contact form submission failed:", error);
+      setSubmissionStatus("error");
+    } finally {
+      setIsSending(false);
+    }
+  }
+
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-50 border-b bg-background/80 backdrop-blur">
@@ -303,19 +330,9 @@ function Index() {
           </div>
           <form
             className="rounded-[2rem] border bg-card/90 p-6 shadow-soft backdrop-blur-sm md:p-10"
-            onSubmit={(event) => {
-              event.preventDefault();
-              const formData = new FormData(event.currentTarget);
-              const subject = String(formData.get("subject"));
-              const body = [
-                `Name: ${String(formData.get("name"))}`,
-                `Email: ${String(formData.get("email"))}`,
-                "",
-                String(formData.get("message")),
-              ].join("\n");
-              window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-            }}
+            onSubmit={handleContactSubmit}
           >
+            <input type="hidden" name="to_email" value={EMAIL} />
             <div className="grid gap-6 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label htmlFor="contact-name">Name</Label>
@@ -335,11 +352,13 @@ function Index() {
               </div>
             </div>
             <div className="mt-6 flex flex-col items-start justify-between gap-4 border-t pt-6 sm:flex-row sm:items-center">
-              <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
-                Actual email integration is still pending. Send Message opens a prefilled draft in your email app; it won't be sent until you send it there.
-              </p>
-              <button type="submit" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
-                Send Message <Send className="h-4 w-4" />
+              <div aria-live="polite" className="max-w-xl text-sm leading-relaxed text-muted-foreground">
+                {submissionStatus === "success" && <p role="status">Your message was sent successfully. Thank you for reaching out!</p>}
+                {submissionStatus === "error" && <p role="alert">Your message could not be sent. Please try again.</p>}
+                {submissionStatus === "idle" && <p>Your message will be sent directly to my inbox.</p>}
+              </div>
+              <button type="submit" disabled={isSending} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60">
+                {isSending ? "Sending..." : "Send Message"} <Send className="h-4 w-4" />
               </button>
             </div>
           </form>
