@@ -1,11 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
-import emailjs from "@emailjs/browser";
-import { Github, Linkedin, Mail, Menu, X, Trophy, Award, Medal, ArrowUpRight, Code2, FlaskConical, User, ArrowUp, Phone, Send } from "lucide-react";
+import { useState } from "react";
+import { Github, Linkedin, Mail, Menu, X, Trophy, Award, Medal, ArrowUpRight, Code2, FlaskConical, User, ArrowUp } from "lucide-react";
 import { SiLeetcode, SiHackerrank, SiCodechef } from "react-icons/si";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -72,32 +68,6 @@ function SectionTitle({ children, kicker }: { children: string; kicker?: string 
 
 function Index() {
   const [open, setOpen] = useState(false);
-  const [isSending, setIsSending] = useState(false);
-  const [submissionStatus, setSubmissionStatus] = useState<"idle" | "success" | "error">("idle");
-
-  async function handleContactSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    setIsSending(true);
-    setSubmissionStatus("idle");
-
-    try {
-      await emailjs.sendForm(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-        form,
-        { publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY },
-      );
-      form.reset();
-      setSubmissionStatus("success");
-    } catch (error) {
-      console.error("EmailJS contact form submission failed:", error);
-      setSubmissionStatus("error");
-    } finally {
-      setIsSending(false);
-    }
-  }
-
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-50 border-b bg-background/80 backdrop-blur">
@@ -328,45 +298,12 @@ function Index() {
             <h2 className="font-serif text-5xl italic leading-tight md:text-7xl">Let's Start a Conversation</h2>
             <p className="mx-auto mt-6 max-w-2xl text-muted-foreground">Have an opportunity, an idea, or just want to connect? I'd love to hear from you.</p>
           </div>
-          <form
-            className="rounded-[2rem] border bg-card/90 p-6 shadow-soft backdrop-blur-sm md:p-10"
-            onSubmit={handleContactSubmit}
-          >
-            <input type="hidden" name="to_email" value={EMAIL} />
-            <div className="grid gap-6 sm:grid-cols-2">
-              <div className="space-y-2">
-                <Label htmlFor="contact-name">Name</Label>
-                <Input id="contact-name" name="name" autoComplete="name" placeholder="Your name" required className="h-12 rounded-xl border-border bg-background/70 px-4 transition-colors focus-visible:border-accent" />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="contact-email">Email Address</Label>
-                <Input id="contact-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required className="h-12 rounded-xl border-border bg-background/70 px-4 transition-colors focus-visible:border-accent" />
-              </div>
-              <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor="contact-subject">Subject</Label>
-                <Input id="contact-subject" name="subject" placeholder="What would you like to discuss?" required className="h-12 rounded-xl border-border bg-background/70 px-4 transition-colors focus-visible:border-accent" />
-              </div>
-              <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor="contact-message">Message</Label>
-                <Textarea id="contact-message" name="message" placeholder="Write your message here..." required className="min-h-36 resize-y rounded-xl border-border bg-background/70 px-4 py-3 transition-colors focus-visible:border-accent" />
-              </div>
+          <div className="rounded-[2rem] border bg-card/90 p-6 shadow-soft backdrop-blur-sm md:p-10">
+            <div className="flex flex-wrap justify-center gap-3">
+              <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 rounded-full border border-foreground/20 bg-card/60 px-4 py-2 text-sm transition-colors hover:border-foreground"><Mail className="h-4 w-4" /> {EMAIL}</a>
+              <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="inline-flex items-center gap-2 rounded-full border border-foreground/20 bg-card/60 px-4 py-2 text-sm transition-colors hover:border-foreground"><Linkedin className="h-4 w-4" /> LinkedIn</a>
+              <a href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="inline-flex items-center gap-2 rounded-full border border-foreground/20 bg-card/60 px-4 py-2 text-sm transition-colors hover:border-foreground"><Github className="h-4 w-4" /> GitHub</a>
             </div>
-            <div className="mt-6 flex flex-col items-start justify-between gap-4 border-t pt-6 sm:flex-row sm:items-center">
-              <div aria-live="polite" className="max-w-xl text-sm leading-relaxed text-muted-foreground">
-                {submissionStatus === "success" && <p role="status">Your message was sent successfully. Thank you for reaching out!</p>}
-                {submissionStatus === "error" && <p role="alert">Your message could not be sent. Please try again.</p>}
-                {submissionStatus === "idle" && <p>Your message will be sent directly to my inbox.</p>}
-              </div>
-              <button type="submit" disabled={isSending} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60">
-                {isSending ? "Sending..." : "Send Message"} <Send className="h-4 w-4" />
-              </button>
-            </div>
-          </form>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a href="tel:+918501942006" aria-label="Call +91 85019 42006" className="inline-flex items-center gap-2 rounded-full border border-foreground/20 bg-card/60 px-4 py-2 text-sm transition-colors hover:border-foreground"><Phone className="h-4 w-4" /> +91 85019 42006</a>
-            <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 rounded-full border border-foreground/20 bg-card/60 px-4 py-2 text-sm transition-colors hover:border-foreground"><Mail className="h-4 w-4" /> Email</a>
-            <a href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="inline-flex items-center gap-2 rounded-full border border-foreground/20 bg-card/60 px-4 py-2 text-sm transition-colors hover:border-foreground"><Github className="h-4 w-4" /> GitHub</a>
-            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="inline-flex items-center gap-2 rounded-full border border-foreground/20 bg-card/60 px-4 py-2 text-sm transition-colors hover:border-foreground"><Linkedin className="h-4 w-4" /> LinkedIn</a>
           </div>
         </div>
       </section>
